@@ -25,6 +25,10 @@ jobs:
           npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
           npx cap init "Polvo y Plomo" com.karime.polvoyplomo --web-dir www
           npx cap add android
+          mkdir assets
+          cp icon.png assets/logo.png
+          npm install @capacitor/assets@3
+          npx capacitor-assets generate --android --iconBackgroundColor '#7a2e18' --splashBackgroundColor '#160b05'
           sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
       - name: Compilar APK
         run: |
